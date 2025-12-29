@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>vaolabayacc</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .glitch {
+            font-size: 40px;
+            text-align: center;
+            animation: shake 0.1s infinite;
+            position: relative;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0); }
+            25% { transform: translate(2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, 2px); }
+            100% { transform: translate(-2px, -2px); }
+        }
+
+        .countdown {
+            margin-top: 20px;
+            font-size: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="glitch">MÀY ĐÃ BỊ BAY ACC</div>
+        <div class="countdown">Tự động thoát sau <span id="time">5</span> giây</div>
+    </div>
+
+    <script>
+        let t = 5;
+        setInterval(() => {
+            t--;
+            document.getElementById("time").innerText = t;
+            if (t <= 0) {
+                document.body.innerHTML = "<h1 style='color:red'>ACC ĐÃ BỊ KHÓA ❌</h1>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
